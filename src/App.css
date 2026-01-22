@@ -1,38 +1,374 @@
+/* ========================================================= */
+/* === KHU VỰC SỬA LỖI LAYOUT: GIÚP SIDEBAR VÀ TOPBAR CỐ ĐỊNH === */
+/* ========================================================= */
+
+/* Fix Global: Đảm bảo toàn bộ không gian body được chiếm và không cuộn */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden; /* Bắt buộc để thanh cuộn browser biến mất */
+}
+
+/* Tổng layout: Khung Flexbox chia Sidebar (Ngang) và Nội dung (Ngang) */
+.main-layout {
+  min-height: 100vh;
+  display: flex; /* Key: Chia không gian theo chiều ngang */
+  height: 100vh; /* Quan trọng: Đảm bảo chiều cao full màn hình */
+}
+
+/* Sidebar: Cố định vị trí và kích thước */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100vh; /* Giữ full chiều cao */
+  background: #fff;
+  transition: all 0.3s ease;
+  border-right: 1px solid #e5e7eb;
+  flex-shrink: 0; /* Không cho sidebar bị co lại */
+}
+
+/* Khu vực bên phải (Site Layout): Chứa Header và Content */
+.site-layout {
+  background: #f0f2f5;
+  flex: 1; /* Chiếm hết chiều rộng còn lại */
+  display: flex;
+  flex-direction: column; /* Key: Chia không gian theo chiều dọc (Header và Content) */
+  height: 100vh; /* Giữ full chiều cao */
+  overflow: hidden; /* Ngăn không cho khu vực này cuộn */
+}
+
+/* Header (Topbar): Luôn cố định ở trên cùng */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  height: 60px;
+  border-bottom: 1px solid #e5e7eb;
+  flex-shrink: 0; /* Ngăn Topbar bị co lại */
+  z-index: 100;
+  transition: background 0.3s ease;
+}
+
+/* Nội dung chính: Là nơi thanh cuộn được đặt */
+.layout-content {
+  margin: 0; /* Bỏ margin cũ */
+  background: #fff;
+  min-height: 0; /* Cho phép flex item co lại nếu cần */
+  flex-grow: 1; /* Chiếm hết chiều cao còn lại sau Topbar */
+  overflow-y: auto; /* THANH CUỘN CHỈ XUẤT HIỆN Ở ĐÂY */
+  overflow-x: hidden;
+}
+
+/* === Các style khác của bạn (Giữ nguyên) === */
 .App {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* layout */
+.trigger {
+  font-size: 18px;
+  line-height: 64px;
+  padding: 0 24px;
+  cursor: pointer;
+  transition: color 0.3s;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.trigger:hover {
+  color: #1890ff;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.site-layout .site-layout-background {
+  background: #fff;
+}
+/* sider */
+
+/* Header */
+.layout-header {
+  background: #fff;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Nút trigger (menu thu gọn/mở rộng) */
+.trigger {
+  font-size: 18px;
+  line-height: 64px;
+  padding: 0 24px;
+  cursor: pointer;
+  transition: color 0.1s;
+}
+
+.trigger:hover {
+  color: #1890ff;
+}
+
+
+/* Layout phụ */
+.site-layout {
+  background: #f0f2f5;
+}
+
+/* --- LOGO --- */
+.sidebar-header {
+  display: flex;
+  margin-left: 5px;
+  margin-top: 5px;
+  gap: 10px;
+  margin-bottom: 3px;
+  border-bottom: 1px solid #e5e7eb; /* ✅ ngăn cách logo và menu */
+}
+
+.logo-img {
+  width: 55px;
+  height: 54px;
+  border-radius: 50%;
+}
+
+.logo-text {
+  margin-top: 12px;
+  font-size: 23px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* --- MENU --- */
+.menu {
+  flex: 1;
+  width: 243px;
+  overflow-y: auto;
+  margin-top: 10px;        
+  margin-bottom: 20px;    
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.menu-section {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 16px 0 8px 8px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: 3px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #334155;
+  text-decoration: none;
+  margin-bottom: 12px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.menu-item:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.menu-item.active {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.menu-item .icon {
+  font-size: 23px;
+}
+
+.btn.btn-info{
+  margin-left: 5px;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+  align-items: center;
+}
+
+.sidebar.collapsed .menu {
+  width: 100%;
+}
+
+/* Khi sidebar bị thu gọn */
+.sidebar.collapsed .menu-item {
+  justify-content: center;
+}
+
+.sidebar.collapsed .menu-section {
+  display: none;
+}
+
+/* --- USER BOX --- */
+.user-box {
+  display: flex;
+  margin-right: 10px;
+  margin-left: 5px;
+  margin-bottom: 5px;
+  align-items: center;
+  background: #4b7cfb;
+  padding: 10px 16px;
+  border-radius: 15px;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  left: 5px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.user-info {
+  margin-left: 10px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.user-info h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-info p {
+  margin: 2px 0 0;
+  width: 100px;
+  font-size: 12px;
+  color: #e5e7eb;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  margin-left: auto;
+  cursor: pointer;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.logout {
+  color: #fff;
+  font-size: 22px;
+  transition: color 0.2s;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.logout:hover {
+  color: #dbeafe;
+}
+
+/* Khi thu gọn: chỉ hiện avatar */
+.sidebar.collapsed .user-info {
+  display: none;
+}
+
+.sidebar.collapsed .user-box {
+  justify-content: center;
+  padding: 8px;
+}
+
+/* === TOPBAR ICON SECTION === */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Nút thu gọn sidebar */
+.collapse-btn {
+  margin-left: 10px;
+}
+
+.collapse-btn:hover {
+  color: #4b7cfb;
+}
+
+/* Ô tìm kiếm */
+.search-box input {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  width: 240px;
+  font-size: 14px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: #4b7cfb;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #334155;
+  transition: color 0.2s, transform 0.1s;
+}
+
+.icon-btn:hover {
+  color: #4b7cfb;
+  transform: scale(1.05);
+}
+
+.icon-btn.active {
+  color: #4b7cfb;
+}
+
+/* User button */
+.user-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.user-btn img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* === DARK MODE === */
+body.dark-mode {
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+body.dark-mode .topbar {
+  /* background: #334155; */
+  /* border-bottom: 1px solid #475569; */
+}
+
+body.dark-mode .search-box input {
+  background: #475569;
+  color: #f8fafc;
+  border-color: #64748b;
+}
+
+body.dark-mode .icon-btn,
+body.dark-mode .username {
+  color: #f8fafc;
+}
+
+.menu-icon-img{
+  height: 37px;
+  width: 37px;
+  border-radius: 5px;
 }
